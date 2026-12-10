@@ -1,0 +1,53 @@
+name: Update SET100 prices
+
+on:
+  schedule:
+    # 11:00 UTC = 18:00 Asia/Bangkok, Monday–Friday
+    - cron: '0 11 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main, 'cursor/**']
+    paths:
+      - 'data/set100.json'
+      - 'scripts/fetch_prices.py'
+      - '.github/workflows/update-prices.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: set100-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test merge rules
+        run: python3 -m unittest tests.test_merge tests.test_months -v
+
+      - name: Fetch Yahoo prices
+        run: python3 scripts/fetch_prices.py
+
+      - name: Commit current month only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          month=$(python3 -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('Asia/Bangkok')).strftime('%Y-%m'))")
+          git add data/prices/manifest.json
+          if [ -f "data/prices/${month}.json" ]; then
+            git add "data/prices/${month}.json"
+          fi
+          if git diff --cached --quiet; then
+            echo "No price changes to commit"
+          else
+            git commit -m "Update SET100 prices for ${month}"
+            git push
+          fi

@@ -1,0 +1,11 @@
+{
+  "appId": "com.jyofoo.set100analyzer",
+  "appName": "SET100 Analyzer",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

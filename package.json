@@ -1,0 +1,19 @@
+{
+  "name": "set100-analyzer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/analysis.test.mjs",
+    "build:web": "node scripts/build-web.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "chart.js": "^4.4.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "tailwindcss": "^3.4.17"
+  }
+}

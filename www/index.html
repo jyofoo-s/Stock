@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SET100 วิเคราะห์หุ้นไทย</title>
+  <link rel="stylesheet" href="app.css" />
+  <script src="vendor/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Thai', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <div id="boot-screen" class="fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-6">
+    <div id="boot-text" class="bg-white text-slate-800 rounded-2xl shadow-xl px-5 py-4 text-sm font-semibold">กำลังเปิดแอป…</div>
+  </div>
+  <div id="data-banner" class="hidden bg-amber-50 text-amber-900 text-xs text-center py-1.5 px-3 border-b border-amber-100"></div>
+
+  <!-- Top Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-white shadow-inner">
+          SET
+        </div>
+        <div>
+          <h1 id="app-title" class="text-base sm:text-lg font-bold leading-tight">SET100 วิเคราะห์หุ้นไทย</h1>
+          <p id="app-subtitle" class="text-xs text-slate-300">กำลังโหลดราคา…</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-5d-scanner" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-md transition flex items-center gap-1.5">
+          <span>🚀</span><span>สแกนหุ้นพุ่ง 5 วัน</span>
+        </button>
+        <nav class="flex flex-wrap items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl">
+        <button id="nav-detail" data-tab="detail" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-indigo-600 text-white">วิเคราะห์รายตัว</button>
+        <button id="nav-overview" data-tab="overview" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-700">ภาพรวม SET100</button>
+        <button id="nav-compare" data-tab="compare" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-700">เปรียบเทียบหุ้น</button>
+        <button id="nav-patterns" data-tab="patterns" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-700">คู่มือ &amp; สแกน Pattern</button>
+        <button id="nav-journal" data-tab="journal" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-700">บันทึกผลการเก็ง (<span id="nav-journal-count">0</span>)</button>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 transition-opacity"></div>
+
+  <!-- 5-Day Surge Scanner Modal -->
+  <div id="modal-5d-scanner" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-slate-900 to-indigo-950 text-white flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">🚀 แนะนำหุ้นที่มีแนวโน้มพุ่งภายใน 5 วัน (One-Click Scanner)</h2>
+          <p class="text-xs text-slate-300 mt-0.5">จัดอันดับจากคะแนนโมเมนตัมทางเทคนิค (MA20/50/200, RSI, MACD, ใกล้เบรกแนวต้าน, รูปแบบกราฟ) และคำนวณกรอบ 5 วันจากความผันผวนจริง (σ × √5)</p>
+        </div>
+        <button id="btn-close-5d-modal" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">✕ ปิด</button>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="scanner-summary-text" class="font-semibold text-slate-700"></div>
+        <div class="flex items-center gap-2">
+          <button id="btn-toggle-all-5d" class="px-3 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-semibold text-slate-700">แสดงทั้งหมด</button>
+        </div>
+      </div>
+
+      <div id="scanner-results-list" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500">
+        หมายเหตุ: เป็นการคัดกรองเชิงปริมาณและสถิติจากข้อมูลราคาปิดย้อนหลังถึง 4 ธ.ค. 2026 เพื่อใช้ประกอบการตัดสินใจเท่านั้น ไม่ใช่การรับประกันผลตอบแทนหรือคำแนะนำการลงทุน
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+
+    <!-- TAB 1: STOCK DETAIL & CHART ANALYSIS -->
+    <section id="view-detail" class="tab-view space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left Sidebar: Stock Selector -->
+        <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col max-h-[760px]">
+          <div class="p-3.5 border-b border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-slate-800">เลือกหุ้น SET100</h2>
+              <button id="btn-watchlist-filter" class="text-xs px-2 py-1 rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+                ★ รายการโปรด (<span id="watchlist-count">0</span>)
+              </button>
+            </div>
+            <input id="sidebar-search" type="text" placeholder="ค้นหาชื่อย่อ หรือชื่อบริษัท..." class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <select id="sidebar-sector" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">ทุกกลุ่มอุตสาหกรรม (9 กลุ่ม)</option>
+              <option value="BANK">ธนาคาร (BANK)</option>
+              <option value="COMM">ค้าปลีก (COMM)</option>
+              <option value="ENERG">โรงไฟฟ้าและพลังงาน (ENERG)</option>
+              <option value="TOURISM">ท่องเที่ยวและโรงแรม (TOURISM)</option>
+              <option value="ETRON">อิเล็กทรอนิกส์ (ETRON)</option>
+              <option value="PROP">นิคมอุตสาหกรรม (PROP)</option>
+              <option value="FIN">การเงินและสินเชื่อ (FIN)</option>
+              <option value="ICT">สื่อสาร (ICT)</option>
+              <option value="FOOD">อาหารและเกษตร (FOOD)</option>
+            </select>
+          </div>
+          <div id="stock-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 p-1.5 space-y-0.5"></div>
+        </aside>
+
+        <!-- Right Main Content -->
+        <div class="lg:col-span-9 space-y-5">
+
+          <!-- Stock Summary Header Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span id="detail-symbol" class="text-2xl sm:text-3xl font-extrabold text-slate-900">KBANK</span>
+                  <span id="detail-sector-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">ธนาคาร</span>
+                  <button id="btn-toggle-star" class="px-2.5 py-1 text-xs rounded-lg border border-slate-200 hover:bg-amber-50 transition" title="เพิ่ม/ลบจากรายการโปรด">☆ ติดตาม</button>
+                  <a id="detail-gfinance-link" href="https://www.google.com/finance/quote/KBANK:BKK" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 hover:underline font-medium">Google Finance ↗</a>
+                  <button id="btn-next-day-outlook" class="px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">🔮 แนวโน้มพรุ่งนี้ &amp; กรอบราคา</button>
+                </div>
+                <p id="detail-name" class="text-sm text-slate-500 mt-0.5">KASIKORNBANK PCL</p>
+              </div>
+
+              <div class="text-left sm:text-right">
+                <div class="flex items-baseline gap-2.5 sm:justify-end">
+                  <span id="detail-price" class="text-3xl font-extrabold tabular-nums text-slate-900">251.00</span>
+                  <span class="text-xs text-slate-500 font-medium">THB</span>
+                </div>
+                <div id="detail-change-badge" class="text-sm font-semibold tabular-nums mt-0.5"></div>
+                <p id="detail-asof" class="text-[11px] text-slate-400 mt-0.5">ราคาปิดล่าสุด</p>
+              </div>
+            </div>
+
+            <!-- Latest Session OHLCV + 52W Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mt-4 pt-4 border-t border-slate-100 text-xs">
+              <div class="bg-slate-50 rounded-xl p-2.5">
+                <div class="text-slate-400">Open (ล่าสุด)</div>
+                <div id="stat-open" class="font-bold text-slate-800 text-sm tabular-nums mt-0.5">-</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-2.5">
+                <div class="text-slate-400">High / Low (ล่าสุด)</div>
+                <div id="stat-hl" class="font-bold text-slate-800 text-sm tabular-nums mt-0.5">-</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-2.5">
+                <div class="text-slate-400">Volume (ล่าสุด)</div>
+                <div id="stat-vol" class="font-bold text-slate-800 text-sm tabular-nums mt-0.5">-</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-2.5">
+                <div class="text-slate-400">52W Low – High</div>
+                <div id="stat-52w" class="font-bold text-slate-800 text-sm tabular-nums mt-0.5">-</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-2.5">
+                <div class="text-slate-400">Market Cap</div>
+                <div id="stat-mcap" class="font-bold text-slate-800 text-sm tabular-nums mt-0.5">-</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-2.5">
+                <div class="text-slate-400">ผลตอบแทน 3 ปี</div>
+                <div id="stat-3y" class="font-bold text-sm tabular-nums mt-0.5">-</div>
+              </div>
+            </div>
+
+            <!-- Performance Strip -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3 text-center text-xs">
+              <div class="border border-slate-100 rounded-lg py-1.5 px-2">
+                <span class="text-slate-400 block">1 เดือน</span>
+                <span id="perf-1m" class="font-bold tabular-nums">-</span>
+              </div>
+              <div class="border border-slate-100 rounded-lg py-1.5 px-2">
+                <span class="text-slate-400 block">3 เดือน</span>
+                <span id="perf-3m" class="font-bold tabular-nums">-</span>
+              </div>
+              <div class="border border-slate-100 rounded-lg py-1.5 px-2">
+                <span class="text-slate-400 block">6 เดือน</span>
+                <span id="perf-6m" class="font-bold tabular-nums">-</span>
+              </div>
+              <div class="border border-slate-100 rounded-lg py-1.5 px-2">
+                <span class="text-slate-400 block">1 ปี</span>
+                <span id="perf-1y" class="font-bold tabular-nums">-</span>
+              </div>
+              <div class="border border-slate-100 rounded-lg py-1.5 px-2">
+                <span class="text-slate-400 block">Max Drawdown</span>
+                <span id="perf-mdd" class="font-bold text-rose-600 tabular-nums">-</span>
+              </div>
+              <div class="border border-slate-100 rounded-lg py-1.5 px-2">
+                <span class="text-slate-400 block">วันขึ้น / วันลง</span>
+                <span id="perf-winloss" class="font-bold text-slate-700 tabular-nums">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next-Day Outlook & Price Range Card (Toggleable) -->
+          <div id="next-day-outlook-card" class="hidden bg-gradient-to-br from-indigo-50 via-white to-slate-50 rounded-2xl border-2 border-indigo-200 shadow-sm p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🔮</span>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">คาดการณ์แนวโน้มวันพรุ่งนี้ &amp; กรอบราคา: <span id="outlook-symbol" class="text-indigo-700"></span></h3>
+                  <p class="text-[11px] text-slate-500">คำนวณจากโมเมนตัมทางเทคนิค (MA20/MA50, RSI, MACD) และความผันผวนสถิติย้อนหลัง 20–60 วันทำการ</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="outlook-bias-badge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                <button id="btn-close-outlook" class="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600">ปิด</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white rounded-xl border border-slate-200 p-3">
+                <div class="text-slate-500 font-medium">กรอบราคาปกติพรุ่งนี้ (±1σ / ~68%)</div>
+                <div id="outlook-range-1sd" class="text-base font-extrabold text-indigo-700 tabular-nums mt-1">-</div>
+                <div id="outlook-range-1sd-pct" class="text-[11px] text-slate-500 tabular-nums mt-0.5">-</div>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200 p-3">
+                <div class="text-slate-500 font-medium">กรอบผันผวนสูง (±2σ / ~95%)</div>
+                <div id="outlook-range-2sd" class="text-base font-extrabold text-slate-800 tabular-nums mt-1">-</div>
+                <div id="outlook-range-2sd-pct" class="text-[11px] text-slate-500 tabular-nums mt-0.5">-</div>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200 p-3">
+                <div class="text-slate-500 font-medium">สถิติ 60 วันล่าสุด &amp; แนวรับ/ต้าน 20 วัน</div>
+                <div id="outlook-sr-20d" class="text-sm font-bold text-slate-800 tabular-nums mt-1">-</div>
+                <div id="outlook-winrate-60d" class="text-[11px] text-slate-500 tabular-nums mt-0.5">-</div>
+              </div>
+            </div>
+
+            <div id="outlook-reasons" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+
+            <!-- Save Prediction Bar -->
+            <div class="bg-white rounded-xl border border-indigo-200 p-3 flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-bold text-slate-700">📝 บันทึกการเก็งหุ้นนี้:</span>
+              <select id="predict-call-select" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-semibold">
+                <option value="UP">▲ เก็งขึ้น (Bullish)</option>
+                <option value="DOWN">▼ เก็งลง (Bearish)</option>
+                <option value="SIDEWAYS">● เก็งแกว่งตัว (Sideways)</option>
+              </select>
+              <input id="predict-target-input" type="number" step="0.01" placeholder="ราคาเป้าหมาย (ถ้ามี)" class="w-36 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg tabular-nums" />
+              <input id="predict-note-input" type="text" placeholder="เหตุผล / หมายเหตุสั้นๆ..." class="flex-1 min-w-[160px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg" />
+              <button id="btn-save-prediction" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition shadow-sm">💾 บันทึกผลการเก็ง</button>
+            </div>
+
+            <p class="text-[11px] text-slate-400">หมายเหตุ: การประเมินนี้คำนวณเชิงสถิติและโมเมนตัมจากราคาปิดย้อนหลังจริง เพื่อประกอบการวิเคราะห์เท่านั้น ไม่ใช่การรับประกันราคาหรือคำแนะนำการลงทุน</p>
+          </div>
+
+          <!-- Interactive Price Chart Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button data-range="22" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white">1M</button>
+                <button data-range="63" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white">3M</button>
+                <button data-range="126" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white">6M</button>
+                <button data-range="252" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white">1Y</button>
+                <button data-range="ALL" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-600 shadow-sm">3Y (ทั้งหมด)</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                  <input id="chk-ma20" type="checkbox" checked class="accent-amber-500" />
+                  <span class="text-amber-600 font-semibold">MA20</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                  <input id="chk-ma50" type="checkbox" checked class="accent-sky-500" />
+                  <span class="text-sky-600 font-semibold">MA50</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                  <input id="chk-ma200" type="checkbox" checked class="accent-purple-600" />
+                  <span class="text-purple-600 font-semibold">MA200</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                  <input id="chk-bb" type="checkbox" class="accent-slate-600" />
+                  <span class="text-slate-600 font-semibold">Bollinger(20,2)</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                  <input id="chk-sr" type="checkbox" checked class="accent-emerald-600" />
+                  <span class="text-emerald-700 font-semibold">แนวรับ/แนวต้าน</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="relative h-80 sm:h-96">
+              <canvas id="mainChart"></canvas>
+            </div>
+
+            <!-- Sub-indicator Switcher -->
+            <div class="pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-1.5">
+                  <button id="sub-rsi-btn" data-sub="rsi" class="sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">RSI (14)</button>
+                  <button id="sub-macd-btn" data-sub="macd" class="sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100">MACD (12,26,9)</button>
+                </div>
+                <span id="sub-latest-val" class="text-xs font-semibold text-slate-600 tabular-nums"></span>
+              </div>
+              <div class="relative h-44">
+                <canvas id="subChart"></canvas>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-400">หมายเหตุ: กราฟแสดงราคาปิดรายวันจาก Yahoo Finance พร้อม Open/High/Low/Volume ของวันล่าสุด</p>
+          </div>
+
+          <!-- Automated Chart Pattern Detection Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">ระบบวิเคราะห์รูปแบบกราฟอัตโนมัติ (Chart Pattern &amp; Technical Signals)</h3>
+                <p class="text-xs text-slate-500">คำนวณจากราคาปิดจริงย้อนหลัง 3 ปีของหุ้นที่เลือก</p>
+              </div>
+              <span id="overall-signal-badge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+            </div>
+            <div id="detected-patterns-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Live Free News Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">📰 ข่าวหุ้นล่าสุด (ดึงข่าวฟรีอัตโนมัติ): <span id="news-symbol-label" class="text-indigo-700">KBANK</span></h3>
+                <p class="text-xs text-slate-500">ดึงพาดหัวข่าวฟรีไม่ต้องใช้ API Key ผ่าน Google News RSS (ไทย) และ GDELT Global News พร้อมวิเคราะห์โทนข่าว</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="news-scope-select" class="px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg">
+                  <option value="STOCK">ข่าวเฉพาะหุ้นที่เลือก</option>
+                  <option value="SET">ข่าวตลาดหุ้นไทย (SET) รวม</option>
+                </select>
+                <select id="news-source-select" class="px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg">
+                  <option value="AUTO">อัตโนมัติ (Google News ไทย → GDELT)</option>
+                  <option value="RSS2JSON">Google News (ไทย)</option>
+                  <option value="GDELT">GDELT Global News</option>
+                </select>
+                <button id="btn-fetch-news" class="px-3.5 py-1.5 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm transition">🔄 ดึงข่าวล่าสุดฟรี</button>
+              </div>
+            </div>
+
+            <div id="news-status-bar" class="hidden flex flex-wrap items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+              <span id="news-status-text" class="text-slate-600"></span>
+              <span id="news-sentiment-badge" class="px-2.5 py-0.5 rounded-full font-bold"></span>
+            </div>
+
+            <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div class="col-span-full py-5 text-center text-xs text-slate-400">
+                กดปุ่ม <strong>"🔄 ดึงข่าวล่าสุดฟรี"</strong> เพื่อดึงข่าวล่าสุดของหุ้นที่เลือก หรือเปิด <a id="news-fallback-link" href="https://news.google.com/search?q=KBANK+%E0%B8%AB%E0%B8%B8%E0%B9%89%E0%B8%99&hl=th&gl=TH&ceid=TH:th" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-semibold">Google News ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Historical Table Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">ตารางราคารายวันย้อนหลัง 3 ปี</h3>
+                <p id="table-count-info" class="text-xs text-slate-500"></p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="table-date-filter" type="text" placeholder="กรองวันที่ เช่น 2026-11" class="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <select id="table-dir-filter" class="px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg">
+                  <option value="ALL">ทุกสถานะ (ขึ้น/ลง)</option>
+                  <option value="UP">เฉพาะวันขึ้น (+)</option>
+                  <option value="DOWN">เฉพาะวันลง (-)</option>
+                  <option value="FLAT">ไม่เปลี่ยนแปลง (0)</option>
+                </select>
+                <button id="btn-sort-table" class="px-2.5 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium">เรียง: ล่าสุดก่อน ↓</button>
+                <button id="btn-export-csv" class="px-3 py-1.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition">ดาวน์โหลด CSV</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold">วันที่</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">ราคาปิด (บาท)</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">เปลี่ยนแปลง (บาท)</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">เปลี่ยนแปลง (%)</th>
+                    <th class="py-2.5 px-3 font-semibold text-center">สถานะ</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">MA20</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">RSI(14)</th>
+                  </tr>
+                </thead>
+                <tbody id="daily-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
+              </table>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-slate-600 pt-1">
+              <span id="pagination-info"></span>
+              <div class="flex items-center gap-2">
+                <button id="btn-prev-page" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40">← ก่อนหน้า</button>
+                <button id="btn-next-page" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40">ถัดไป →</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MARKET OVERVIEW (26 STOCKS) -->
+    <section id="view-overview" class="tab-view hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">ภาพรวม SET100</h2>
+            <p class="text-xs text-slate-500">คลิกที่หุ้นตัวใดก็ได้เพื่อเปิดกราฟและวิเคราะห์รูปแบบเชิงลึก</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="overview-search" type="text" placeholder="ค้นหาหุ้น..." class="px-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+            <select id="overview-sort" class="px-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl">
+              <option value="ret3y_desc">เรียง: ผลตอบแทน 3 ปี (มาก→น้อย)</option>
+              <option value="ret3y_asc">เรียง: ผลตอบแทน 3 ปี (น้อย→มาก)</option>
+              <option value="chg1d_desc">เรียง: เปลี่ยนแปลงล่าสุด (%)</option>
+              <option value="rsi_asc">เรียง: RSI(14) ต่ำ→สูง (Oversold)</option>
+              <option value="rsi_desc">เรียง: RSI(14) สูง→ต่ำ (Overbought)</option>
+              <option value="mcap_desc">เรียง: Market Cap (มาก→น้อย)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sector Filter Pills -->
+        <div id="overview-sector-pills" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">หุ้น</th>
+                <th class="py-2.5 px-3 font-semibold">กลุ่ม</th>
+                <th class="py-2.5 px-3 font-semibold text-right">ปิดล่าสุด</th>
+                <th class="py-2.5 px-3 font-semibold text-right">วันล่าสุด (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">1Y (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">3Y (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">RSI(14)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">52W Range</th>
+                <th class="py-2.5 px-3 font-semibold">สัญญาณหลัก</th>
+              </tr>
+            </thead>
+            <tbody id="overview-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPARE MODE -->
+    <section id="view-compare" class="tab-view hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">เปรียบเทียบผลตอบแทนเชิงสัมพัทธ์ (% Normalized Return)</h2>
+            <p class="text-xs text-slate-500">เลือกหุ้นได้สูงสุด 4 ตัวเพื่อเปรียบเทียบแนวโน้มในช่วงเวลาเดียวกัน</p>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+            <button data-crange="63" class="crange-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600">3M</button>
+            <button data-crange="126" class="crange-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600">6M</button>
+            <button data-crange="252" class="crange-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600">1Y</button>
+            <button data-crange="ALL" class="crange-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-600 shadow-sm">3Y</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-indigo-600 mb-1">หุ้นที่ 1</label>
+            <select id="cmp-1" class="cmp-select w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-emerald-600 mb-1">หุ้นที่ 2</label>
+            <select id="cmp-2" class="cmp-select w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-600 mb-1">หุ้นที่ 3</label>
+            <select id="cmp-3" class="cmp-select w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-rose-600 mb-1">หุ้นที่ 4</label>
+            <select id="cmp-4" class="cmp-select w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl"></select>
+          </div>
+        </div>
+
+        <div class="relative h-80 sm:h-96">
+          <canvas id="compareChart"></canvas>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">หุ้น</th>
+                <th class="py-2.5 px-3 font-semibold text-right">ราคาเริ่มต้นช่วง</th>
+                <th class="py-2.5 px-3 font-semibold text-right">ราคาล่าสุด</th>
+                <th class="py-2.5 px-3 font-semibold text-right">ผลตอบแทนช่วง (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Max Drawdown (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">ความผันผวน/ปี (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">RSI(14)</th>
+              </tr>
+            </thead>
+            <tbody id="compare-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHART PATTERNS GUIDE & SCREENER -->
+    <section id="view-patterns" class="tab-view hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <h2 class="text-lg font-bold text-slate-900">คู่มือรูปแบบกราฟทางเทคนิค (Chart Patterns) &amp; หุ้นที่เข้าเกณฑ์ล่าสุด</h2>
+        <p class="text-xs text-slate-500 mt-0.5">คลิกที่ชื่อหุ้นในแต่ละรูปแบบเพื่อเปิดดูกราฟจริงได้ทันที</p>
+        <div id="patterns-guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PREDICTION JOURNAL & AUTO DAILY BACKTEST -->
+    <section id="view-journal" class="tab-view hidden space-y-5">
+
+      <!-- Auto Daily Backtest & Accuracy Card (แม่น vs มั่ว) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">🤖 บันทึกผลการเก็งอัตโนมัติทุกวัน (ตรวจผลจริง: แม่น vs มั่ว)</h2>
+            <p class="text-xs text-slate-500">ระบบจำลองการเก็งทุกวันทำการจากสัญญาณ MA20/50 + RSI + MACD ณ วันนั้น เทียบกับราคาปิดจริงวันถัดไป</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="auto-bt-symbol" class="px-3 py-1.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl"></select>
+            <select id="auto-bt-window" class="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+              <option value="60">60 วันล่าสุด</option>
+              <option value="120">120 วันล่าสุด</option>
+              <option value="252" selected>1 ปี (252 วัน)</option>
+              <option value="ALL">ทั้งหมด (~500+ วัน)</option>
+            </select>
+            <button id="btn-export-autobt" class="px-3 py-1.5 text-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold transition">ส่งออก CSV รายวัน</button>
+          </div>
+        </div>
+
+        <!-- Auto Daily KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+          <div class="bg-slate-50 rounded-xl border border-slate-100 p-3">
+            <div class="text-slate-500">จำนวนวันที่เก็ง</div>
+            <div id="abt-total" class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl border border-emerald-100 p-3">
+            <div class="text-emerald-700 font-semibold">🎯 แม่น (ทายถูก)</div>
+            <div id="abt-accurate" class="text-xl font-extrabold text-emerald-700 tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-50 rounded-xl border border-rose-100 p-3">
+            <div class="text-rose-700 font-semibold">🤡 มั่ว (ทายผิด)</div>
+            <div id="abt-wrong" class="text-xl font-extrabold text-rose-700 tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-indigo-50 rounded-xl border border-indigo-100 p-3">
+            <div class="text-indigo-700 font-semibold">อัตราความแม่นยำ</div>
+            <div id="abt-rate" class="text-xl font-extrabold text-indigo-700 tabular-nums mt-0.5">-</div>
+          </div>
+          <div class="bg-sky-50 rounded-xl border border-sky-100 p-3">
+            <div class="text-sky-700 font-semibold">ปิดในกรอบ ±1σ</div>
+            <div id="abt-inrange" class="text-xl font-extrabold text-sky-700 tabular-nums mt-0.5">-</div>
+          </div>
+        </div>
+
+        <!-- 26-Stock Accuracy Summary Strip -->
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700">🏆 จัดอันดับความแม่นยำระบบเก็งอัตโนมัติทั้ง SET100 (คลิกเพื่อดูตารางรายวัน)</span>
+            <span id="abt-global-avg" class="text-xs font-semibold text-indigo-700"></span>
+          </div>
+          <div id="abt-leaderboard" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[380px] overflow-y-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+              <tr>
+                <th class="py-2 px-3 font-semibold">วันที่เก็ง → เฉลย</th>
+                <th class="py-2 px-3 font-semibold text-right">ราคาตั้งต้น</th>
+                <th class="py-2 px-3 font-semibold text-right">กรอบคาดการณ์ ±1σ</th>
+                <th class="py-2 px-3 font-semibold">ระบบเก็ง</th>
+                <th class="py-2 px-3 font-semibold text-right">ราคาจริงวันถัดไป</th>
+                <th class="py-2 px-3 font-semibold text-center">ผลกรอบ ±1σ</th>
+                <th class="py-2 px-3 font-semibold text-center">สรุป: แม่น / มั่ว</th>
+              </tr>
+            </thead>
+            <tbody id="autobt-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Personal Prediction Journal Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">📝 สมุดบันทึกผลการเก็งของฉัน (บันทึกวันล่าสุดอัตโนมัติ + บันทึกเอง)</h2>
+            <p class="text-xs text-slate-500">บันทึกมุมมองการเก็งรายวันพร้อมกรอบราคา ±1σ และติดป้ายว่า "แม่น" หรือ "มั่ว"</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs bg-indigo-50 text-indigo-800 px-3 py-1.5 rounded-xl border border-indigo-200 cursor-pointer font-semibold">
+              <input id="chk-auto-daily-save" type="checkbox" class="accent-indigo-600" />
+              <span>บันทึกเก็งวันล่าสุดอัตโนมัติ</span>
+            </label>
+            <select id="journal-status-filter" class="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+              <option value="ALL">ทุกสถานะ</option>
+              <option value="PENDING">รอผล (Pending)</option>
+              <option value="WIN">🎯 แม่น (Win)</option>
+              <option value="LOSS">🤡 มั่ว (Loss)</option>
+            </select>
+            <button id="btn-export-journal" class="px-3 py-1.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold transition">ส่งออก CSV</button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="bg-slate-50 rounded-xl border border-slate-100 p-3">
+            <div class="text-slate-500">บันทึกทั้งหมด</div>
+            <div id="j-stat-total" class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl border border-emerald-100 p-3">
+            <div class="text-emerald-700">🎯 แม่น (ทายถูก)</div>
+            <div id="j-stat-wins" class="text-xl font-extrabold text-emerald-700 tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-50 rounded-xl border border-rose-100 p-3">
+            <div class="text-rose-700">🤡 มั่ว (ทายผิด)</div>
+            <div id="j-stat-losses" class="text-xl font-extrabold text-rose-700 tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-indigo-50 rounded-xl border border-indigo-100 p-3">
+            <div class="text-indigo-700">อัตราความแม่นยำ (Win Rate)</div>
+            <div id="j-stat-winrate" class="text-xl font-extrabold text-indigo-700 tabular-nums mt-0.5">-</div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">วันที่บันทึก / หุ้น</th>
+                <th class="py-2.5 px-3 font-semibold text-right">ราคาตั้งต้น</th>
+                <th class="py-2.5 px-3 font-semibold text-right">กรอบ ±1σ</th>
+                <th class="py-2.5 px-3 font-semibold">ทิศทางที่เก็ง &amp; เป้า</th>
+                <th class="py-2.5 px-3 font-semibold">หมายเหตุ</th>
+                <th class="py-2.5 px-3 font-semibold">อัปเดตราคาจริง / แม่นหรือมั่ว</th>
+                <th class="py-2.5 px-3 font-semibold text-center">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="journal-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    ราคาจาก Yahoo Finance (SYMBOL.BK) อัปเดตวันทำการเวลา 18:00 น. (เวลาไทย) • ใช้เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

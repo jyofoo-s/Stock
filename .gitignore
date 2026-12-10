@@ -1,0 +1,13 @@
+node_modules/
+android/
+.gradle/
+www/app.css
+www/vendor/
+www/data/
+data/prices.json
+data/prices/*.tmp
+data/prices.json.tmp
+__pycache__/
+*.pyc
+.DS_Store
+*.apk
