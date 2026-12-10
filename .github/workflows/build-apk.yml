@@ -27,12 +27,22 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
-
+      # ubuntu-latest already has the Android SDK. android-actions/setup-android@v3
+      # tries to install the removed "tools" package and fails immediately.
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ -z "$SDK" ]; then
+            echo "Android SDK is not installed on this runner" >&2
+            exit 1
+          fi
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SM" ]; then
+            SM=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | head -1)
+          fi
+          echo "Using sdkmanager: $SM"
+          yes | "$SM" --licenses >/dev/null || true
+          "$SM" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Test
         run: |
@@ -63,6 +73,8 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      # Not limited to main. This runs on every successful build, including
+      # pushes to the pull-request branch, and replaces the rolling "latest" asset.
       - name: Publish rolling GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
