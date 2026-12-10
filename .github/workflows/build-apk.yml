@@ -1,0 +1,92 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'cursor/**']
+    paths-ignore:
+      - 'data/prices/**'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # ubuntu-latest already has the Android SDK. android-actions/setup-android@v3
+      # tries to install the removed "tools" package and fails immediately.
+      - name: Install Android SDK packages
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ -z "$SDK" ]; then
+            echo "Android SDK is not installed on this runner" >&2
+            exit 1
+          fi
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SM" ]; then
+            SM=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | head -1)
+          fi
+          echo "Using sdkmanager: $SM"
+          yes | "$SM" --licenses >/dev/null || true
+          "$SM" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Test
+        run: |
+          python3 -m unittest tests.test_merge tests.test_months -v
+          npm ci
+          npm test
+
+      - name: Build web bundle
+        run: npm run build:web
+
+      - name: Add Android project
+        run: npx cap add android
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Assemble debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Collect APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk SET100-Analyzer.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: set100-apk
+          path: SET100-Analyzer.apk
+          retention-days: 7
+          if-no-files-found: error
+
+      # Not limited to main. This runs on every successful build, including
+      # pushes to the pull-request branch, and replaces the rolling "latest" asset.
+      - name: Publish rolling GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          notes="ไฟล์ติดตั้ง Android (debug-signed) ของแอปวิเคราะห์หุ้น SET100
+
+          สร้างจาก commit ${GITHUB_SHA}
+          รีลีสชื่อ latest ถูกเขียนทับทุกครั้ง เพื่อไม่ให้ไฟล์ APK สะสม
+          ไม่ได้ใช้ GitHub Packages"
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest SET100-Analyzer.apk --clobber
+            gh release edit latest --latest --title "SET100 Analyzer" --notes "$notes"
+          else
+            gh release create latest SET100-Analyzer.apk --latest --title "SET100 Analyzer" --notes "$notes" --target "${GITHUB_SHA}"
+          fi

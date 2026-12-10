@@ -1,0 +1,810 @@
+{
+  "index": "SET100",
+  "effectiveFrom": "2026-07-13",
+  "reviewPeriod": "2026-07-01/2026-12-31",
+  "source": "SET SET100/SET100FF constituents for 1 Jul–31 Dec 2026 (published 17 Jun 2026). JTS was removed and reserve security JMART was added effective 13 Jul 2026.",
+  "sourceUrl": "https://media.set.or.th/set/Documents/2026/Jun/SET50-SET100-H2-2026.pdf",
+  "notes": "แก้รายชื่อในไฟล์นี้ไฟล์เดียว แล้วรัน workflow อัปเดตราคาอีกครั้ง ฟิลด์ yahoo คือทิกเกอร์ Yahoo Finance (ปกติ SYMBOL.BK)",
+  "stocks": [
+    {
+      "symbol": "AAV",
+      "name": "ASIA AVIATION PUBLIC COMPANY LIMITED",
+      "sector": "TRANS",
+      "sector_en": "Transportation & Logistics",
+      "sector_th": "ขนส่งและโลจิสติกส์",
+      "yahoo": "AAV.BK"
+    },
+    {
+      "symbol": "ADVANC",
+      "name": "ADVANCED INFO SERVICE PUBLIC COMPANY LIMITED",
+      "sector": "ICT",
+      "sector_en": "Information & Communication Technology",
+      "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
+      "yahoo": "ADVANC.BK"
+    },
+    {
+      "symbol": "AEONTS",
+      "name": "AEON THANA SINSAP (THAILAND) PUBLIC COMPANY LIMITED",
+      "sector": "FIN",
+      "sector_en": "Finance & Securities",
+      "sector_th": "การเงินและหลักทรัพย์",
+      "yahoo": "AEONTS.BK"
+    },
+    {
+      "symbol": "AMATA",
+      "name": "AMATA CORPORATION PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "AMATA.BK"
+    },
+    {
+      "symbol": "AOT",
+      "name": "AIRPORTS OF THAILAND PUBLIC COMPANY LIMITED",
+      "sector": "TRANS",
+      "sector_en": "Transportation & Logistics",
+      "sector_th": "ขนส่งและโลจิสติกส์",
+      "yahoo": "AOT.BK"
+    },
+    {
+      "symbol": "AP",
+      "name": "AP (THAILAND) PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "AP.BK"
+    },
+    {
+      "symbol": "AURA",
+      "name": "Aurora Design Public Company Limited",
+      "sector": "FASHION",
+      "sector_en": "Fashion",
+      "sector_th": "แฟชั่น",
+      "yahoo": "AURA.BK"
+    },
+    {
+      "symbol": "AWC",
+      "name": "ASSET WORLD CORP PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "AWC.BK"
+    },
+    {
+      "symbol": "BA",
+      "name": "BANGKOK AIRWAYS PUBLIC COMPANY LIMITED",
+      "sector": "TRANS",
+      "sector_en": "Transportation & Logistics",
+      "sector_th": "ขนส่งและโลจิสติกส์",
+      "yahoo": "BA.BK"
+    },
+    {
+      "symbol": "BAM",
+      "name": "BANGKOK COMMERCIAL ASSET MANAGEMENT PUBLIC COMPANY LIMITED",
+      "sector": "FIN",
+      "sector_en": "Finance & Securities",
+      "sector_th": "การเงินและหลักทรัพย์",
+      "yahoo": "BAM.BK"
+    },
+    {
+      "symbol": "BANPU",
+      "name": "BANPU PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "BANPU.BK"
+    },
+    {
+      "symbol": "BBL",
+      "name": "BANGKOK BANK PUBLIC COMPANY LIMITED",
+      "sector": "BANK",
+      "sector_en": "Banking",
+      "sector_th": "ธนาคาร",
+      "yahoo": "BBL.BK"
+    },
+    {
+      "symbol": "BCH",
+      "name": "BANGKOK CHAIN HOSPITAL PUBLIC COMPANY LIMITED",
+      "sector": "HEALTH",
+      "sector_en": "Health Care Services",
+      "sector_th": "การแพทย์",
+      "yahoo": "BCH.BK"
+    },
+    {
+      "symbol": "BCP",
+      "name": "BANGCHAK CORPORATION PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "BCP.BK"
+    },
+    {
+      "symbol": "BCPG",
+      "name": "BCPG PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "BCPG.BK"
+    },
+    {
+      "symbol": "BDMS",
+      "name": "BANGKOK DUSIT MEDICAL SERVICES PUBLIC COMPANY LIMITED",
+      "sector": "HEALTH",
+      "sector_en": "Health Care Services",
+      "sector_th": "การแพทย์",
+      "yahoo": "BDMS.BK"
+    },
+    {
+      "symbol": "BEM",
+      "name": "BANGKOK EXPRESSWAY AND METRO PUBLIC COMPANY LIMITED",
+      "sector": "TRANS",
+      "sector_en": "Transportation & Logistics",
+      "sector_th": "ขนส่งและโลจิสติกส์",
+      "yahoo": "BEM.BK"
+    },
+    {
+      "symbol": "BGRIM",
+      "name": "B.GRIMM POWER PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "BGRIM.BK"
+    },
+    {
+      "symbol": "BH",
+      "name": "BUMRUNGRAD HOSPITAL PUBLIC COMPANY LIMITED",
+      "sector": "HEALTH",
+      "sector_en": "Health Care Services",
+      "sector_th": "การแพทย์",
+      "yahoo": "BH.BK"
+    },
+    {
+      "symbol": "BJC",
+      "name": "BERLI JUCKER PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "BJC.BK"
+    },
+    {
+      "symbol": "BLA",
+      "name": "BANGKOK LIFE ASSURANCE PUBLIC COMPANY LIMITED",
+      "sector": "INSUR",
+      "sector_en": "Insurance",
+      "sector_th": "ประกันภัยและประกันชีวิต",
+      "yahoo": "BLA.BK"
+    },
+    {
+      "symbol": "BTG",
+      "name": "BETAGRO PUBLIC COMPANY LIMITED",
+      "sector": "FOOD",
+      "sector_en": "Food & Beverage",
+      "sector_th": "อาหารและเครื่องดื่ม",
+      "yahoo": "BTG.BK"
+    },
+    {
+      "symbol": "BTS",
+      "name": "BTS GROUP HOLDINGS PUBLIC COMPANY LIMITED",
+      "sector": "TRANS",
+      "sector_en": "Transportation & Logistics",
+      "sector_th": "ขนส่งและโลจิสติกส์",
+      "yahoo": "BTS.BK"
+    },
+    {
+      "symbol": "CBG",
+      "name": "CARABAO GROUP PUBLIC COMPANY LIMITED",
+      "sector": "FOOD",
+      "sector_en": "Food & Beverage",
+      "sector_th": "อาหารและเครื่องดื่ม",
+      "yahoo": "CBG.BK"
+    },
+    {
+      "symbol": "CCET",
+      "name": "CAL-COMP ELECTRONICS (THAILAND) PUBLIC CO., LTD.",
+      "sector": "ETRON",
+      "sector_en": "Electronic Components",
+      "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
+      "yahoo": "CCET.BK"
+    },
+    {
+      "symbol": "CENTEL",
+      "name": "CENTRAL PLAZA HOTEL PUBLIC COMPANY LIMITED",
+      "sector": "TOURISM",
+      "sector_en": "Tourism & Leisure",
+      "sector_th": "ท่องเที่ยวและสันทนาการ",
+      "yahoo": "CENTEL.BK"
+    },
+    {
+      "symbol": "CHG",
+      "name": "CHULARAT HOSPITAL PUBLIC COMPANY LIMITED",
+      "sector": "HEALTH",
+      "sector_en": "Health Care Services",
+      "sector_th": "การแพทย์",
+      "yahoo": "CHG.BK"
+    },
+    {
+      "symbol": "CK",
+      "name": "CH. KARNCHANG PUBLIC COMPANY LIMITED",
+      "sector": "CONS",
+      "sector_en": "Construction Services",
+      "sector_th": "บริการรับเหมาก่อสร้าง",
+      "yahoo": "CK.BK"
+    },
+    {
+      "symbol": "COM7",
+      "name": "COM7 PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "COM7.BK"
+    },
+    {
+      "symbol": "CPALL",
+      "name": "CP ALL PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "CPALL.BK"
+    },
+    {
+      "symbol": "CPF",
+      "name": "CHAROEN POKPHAND FOODS PUBLIC COMPANY LIMITED",
+      "sector": "FOOD",
+      "sector_en": "Food & Beverage",
+      "sector_th": "อาหารและเครื่องดื่ม",
+      "yahoo": "CPF.BK"
+    },
+    {
+      "symbol": "CPN",
+      "name": "CENTRAL PATTANA PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "CPN.BK"
+    },
+    {
+      "symbol": "CRC",
+      "name": "CENTRAL RETAIL CORPORATION PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "CRC.BK"
+    },
+    {
+      "symbol": "DELTA",
+      "name": "DELTA ELECTRONICS (THAILAND) PUBLIC COMPANY LIMITED",
+      "sector": "ETRON",
+      "sector_en": "Electronic Components",
+      "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
+      "yahoo": "DELTA.BK"
+    },
+    {
+      "symbol": "DOHOME",
+      "name": "DOHOME PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "DOHOME.BK"
+    },
+    {
+      "symbol": "EA",
+      "name": "ENERGY ABSOLUTE PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "EA.BK"
+    },
+    {
+      "symbol": "EGCO",
+      "name": "ELECTRICITY GENERATING PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "EGCO.BK"
+    },
+    {
+      "symbol": "ERW",
+      "name": "THE ERAWAN GROUP PUBLIC COMPANY LIMITED",
+      "sector": "TOURISM",
+      "sector_en": "Tourism & Leisure",
+      "sector_th": "ท่องเที่ยวและสันทนาการ",
+      "yahoo": "ERW.BK"
+    },
+    {
+      "symbol": "GFPT",
+      "name": "GFPT PUBLIC COMPANY LIMITED",
+      "sector": "AGRO",
+      "sector_en": "Agribusiness",
+      "sector_th": "ธุรกิจการเกษตร",
+      "yahoo": "GFPT.BK"
+    },
+    {
+      "symbol": "GLOBAL",
+      "name": "SIAM GLOBAL HOUSE PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "GLOBAL.BK"
+    },
+    {
+      "symbol": "GPSC",
+      "name": "GLOBAL POWER SYNERGY PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "GPSC.BK"
+    },
+    {
+      "symbol": "GULF",
+      "name": "GULF DEVELOPMENT PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "GULF.BK"
+    },
+    {
+      "symbol": "GUNKUL",
+      "name": "GUNKUL ENGINEERING PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "GUNKUL.BK"
+    },
+    {
+      "symbol": "HANA",
+      "name": "HANA MICROELECTRONICS PUBLIC COMPANY LIMITED",
+      "sector": "ETRON",
+      "sector_en": "Electronic Components",
+      "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
+      "yahoo": "HANA.BK"
+    },
+    {
+      "symbol": "HMPRO",
+      "name": "HOME PRODUCT CENTER PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "HMPRO.BK"
+    },
+    {
+      "symbol": "ICHI",
+      "name": "ICHITAN GROUP PUBLIC COMPANY LIMITED",
+      "sector": "FOOD",
+      "sector_en": "Food & Beverage",
+      "sector_th": "อาหารและเครื่องดื่ม",
+      "yahoo": "ICHI.BK"
+    },
+    {
+      "symbol": "IRPC",
+      "name": "IRPC PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "IRPC.BK"
+    },
+    {
+      "symbol": "IVL",
+      "name": "INDORAMA VENTURES PUBLIC COMPANY LIMITED",
+      "sector": "PETRO",
+      "sector_en": "Petrochemicals & Chemicals",
+      "sector_th": "ปิโตรเคมีและเคมีภัณฑ์",
+      "yahoo": "IVL.BK"
+    },
+    {
+      "symbol": "JMART",
+      "name": "JAYMART GROUP HOLDINGS PUBLIC COMPANY LIMITED",
+      "sector": "ICT",
+      "sector_en": "Information & Communication Technology",
+      "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
+      "yahoo": "JMART.BK"
+    },
+    {
+      "symbol": "JMT",
+      "name": "JMT NETWORK SERVICES PUBLIC COMPANY LIMITED",
+      "sector": "FIN",
+      "sector_en": "Finance & Securities",
+      "sector_th": "การเงินและหลักทรัพย์",
+      "yahoo": "JMT.BK"
+    },
+    {
+      "symbol": "KBANK",
+      "name": "KASIKORNBANK PUBLIC COMPANY LIMITED",
+      "sector": "BANK",
+      "sector_en": "Banking",
+      "sector_th": "ธนาคาร",
+      "yahoo": "KBANK.BK"
+    },
+    {
+      "symbol": "KCE",
+      "name": "KCE ELECTRONICS PUBLIC COMPANY LIMITED",
+      "sector": "ETRON",
+      "sector_en": "Electronic Components",
+      "sector_th": "ชิ้นส่วนอิเล็กทรอนิกส์",
+      "yahoo": "KCE.BK"
+    },
+    {
+      "symbol": "KKP",
+      "name": "KIATNAKIN PHATRA BANK PUBLIC COMPANY LIMITED",
+      "sector": "BANK",
+      "sector_en": "Banking",
+      "sector_th": "ธนาคาร",
+      "yahoo": "KKP.BK"
+    },
+    {
+      "symbol": "KTB",
+      "name": "KRUNG THAI BANK PUBLIC COMPANY LIMITED",
+      "sector": "BANK",
+      "sector_en": "Banking",
+      "sector_th": "ธนาคาร",
+      "yahoo": "KTB.BK"
+    },
+    {
+      "symbol": "KTC",
+      "name": "KRUNGTHAI CARD PUBLIC COMPANY LIMITED",
+      "sector": "FIN",
+      "sector_en": "Finance & Securities",
+      "sector_th": "การเงินและหลักทรัพย์",
+      "yahoo": "KTC.BK"
+    },
+    {
+      "symbol": "LH",
+      "name": "LAND AND HOUSES PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "LH.BK"
+    },
+    {
+      "symbol": "M",
+      "name": "MK RESTAURANT GROUP PUBLIC COMPANY LIMITED",
+      "sector": "FOOD",
+      "sector_en": "Food & Beverage",
+      "sector_th": "อาหารและเครื่องดื่ม",
+      "yahoo": "M.BK"
+    },
+    {
+      "symbol": "MEGA",
+      "name": "MEGA LIFESCIENCES PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "MEGA.BK"
+    },
+    {
+      "symbol": "MINT",
+      "name": "MINOR INTERNATIONAL PUBLIC COMPANY LIMITED",
+      "sector": "TOURISM",
+      "sector_en": "Tourism & Leisure",
+      "sector_th": "ท่องเที่ยวและสันทนาการ",
+      "yahoo": "MINT.BK"
+    },
+    {
+      "symbol": "MOSHI",
+      "name": "Moshi Moshi Retail Corporation Public Company Limited",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "MOSHI.BK"
+    },
+    {
+      "symbol": "MRDIYT",
+      "name": "MR. D.I.Y. HOLDING (THAILAND) PUBLIC COMPANY LIMITED",
+      "sector": "COMM",
+      "sector_en": "Commerce",
+      "sector_th": "พาณิชย์",
+      "yahoo": "MRDIYT.BK"
+    },
+    {
+      "symbol": "MTC",
+      "name": "MUANGTHAI CAPITAL PUBLIC COMPANY LIMITED",
+      "sector": "FIN",
+      "sector_en": "Finance & Securities",
+      "sector_th": "การเงินและหลักทรัพย์",
+      "yahoo": "MTC.BK"
+    },
+    {
+      "symbol": "OR",
+      "name": "PTT OIL AND RETAIL BUSINESS PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "OR.BK"
+    },
+    {
+      "symbol": "OSP",
+      "name": "OSOTSPA PUBLIC COMPANY LIMITED",
+      "sector": "FOOD",
+      "sector_en": "Food & Beverage",
+      "sector_th": "อาหารและเครื่องดื่ม",
+      "yahoo": "OSP.BK"
+    },
+    {
+      "symbol": "PLANB",
+      "name": "PLAN B MEDIA PUBLIC COMPANY LIMITED",
+      "sector": "MEDIA",
+      "sector_en": "Media & Publishing",
+      "sector_th": "สื่อและสิ่งพิมพ์",
+      "yahoo": "PLANB.BK"
+    },
+    {
+      "symbol": "PR9",
+      "name": "PRARAM 9 HOSPITAL PUBLIC COMPANY LIMITED",
+      "sector": "HEALTH",
+      "sector_en": "Health Care Services",
+      "sector_th": "การแพทย์",
+      "yahoo": "PR9.BK"
+    },
+    {
+      "symbol": "PRM",
+      "name": "PRIMA MARINE PUBLIC COMPANY LIMITED",
+      "sector": "TRANS",
+      "sector_en": "Transportation & Logistics",
+      "sector_th": "ขนส่งและโลจิสติกส์",
+      "yahoo": "PRM.BK"
+    },
+    {
+      "symbol": "PTG",
+      "name": "PTG ENERGY PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "PTG.BK"
+    },
+    {
+      "symbol": "PTT",
+      "name": "PTT PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "PTT.BK"
+    },
+    {
+      "symbol": "PTTEP",
+      "name": "PTT EXPLORATION AND PRODUCTION PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "PTTEP.BK"
+    },
+    {
+      "symbol": "PTTGC",
+      "name": "PTT GLOBAL CHEMICAL PUBLIC COMPANY LIMITED",
+      "sector": "PETRO",
+      "sector_en": "Petrochemicals & Chemicals",
+      "sector_th": "ปิโตรเคมีและเคมีภัณฑ์",
+      "yahoo": "PTTGC.BK"
+    },
+    {
+      "symbol": "QH",
+      "name": "QUALITY HOUSES PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "QH.BK"
+    },
+    {
+      "symbol": "RATCH",
+      "name": "RATCH GROUP PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "RATCH.BK"
+    },
+    {
+      "symbol": "RCL",
+      "name": "REGIONAL CONTAINER LINES PUBLIC COMPANY LIMITED",
+      "sector": "TRANS",
+      "sector_en": "Transportation & Logistics",
+      "sector_th": "ขนส่งและโลจิสติกส์",
+      "yahoo": "RCL.BK"
+    },
+    {
+      "symbol": "SAWAD",
+      "name": "SRISAWAD CORPORATION PUBLIC COMPANY LIMITED",
+      "sector": "FIN",
+      "sector_en": "Finance & Securities",
+      "sector_th": "การเงินและหลักทรัพย์",
+      "yahoo": "SAWAD.BK"
+    },
+    {
+      "symbol": "SCB",
+      "name": "SCB X PUBLIC COMPANY LIMITED",
+      "sector": "BANK",
+      "sector_en": "Banking",
+      "sector_th": "ธนาคาร",
+      "yahoo": "SCB.BK"
+    },
+    {
+      "symbol": "SCC",
+      "name": "THE SIAM CEMENT PUBLIC COMPANY LIMITED",
+      "sector": "CONMAT",
+      "sector_en": "Construction Materials",
+      "sector_th": "วัสดุก่อสร้าง",
+      "yahoo": "SCC.BK"
+    },
+    {
+      "symbol": "SCGP",
+      "name": "SCG PACKAGING PUBLIC COMPANY LIMITED",
+      "sector": "PKG",
+      "sector_en": "Packaging",
+      "sector_th": "บรรจุภัณฑ์",
+      "yahoo": "SCGP.BK"
+    },
+    {
+      "symbol": "SIRI",
+      "name": "SANSIRI PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "SIRI.BK"
+    },
+    {
+      "symbol": "SPALI",
+      "name": "SUPALAI PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "SPALI.BK"
+    },
+    {
+      "symbol": "SPRC",
+      "name": "STAR PETROLEUM REFINING PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "SPRC.BK"
+    },
+    {
+      "symbol": "STA",
+      "name": "SRI TRANG AGRO-INDUSTRY PUBLIC COMPANY LIMITED",
+      "sector": "AGRO",
+      "sector_en": "Agribusiness",
+      "sector_th": "ธุรกิจการเกษตร",
+      "yahoo": "STA.BK"
+    },
+    {
+      "symbol": "STECON",
+      "name": "STECON GROUP PUBLIC COMPANY LIMITED",
+      "sector": "CONS",
+      "sector_en": "Construction Services",
+      "sector_th": "บริการรับเหมาก่อสร้าง",
+      "yahoo": "STECON.BK"
+    },
+    {
+      "symbol": "STGT",
+      "name": "SRI TRANG GLOVES (THAILAND) PUBLIC COMPANY LIMITED",
+      "sector": "PERSON",
+      "sector_en": "Personal Products & Pharmaceuticals",
+      "sector_th": "ของใช้ส่วนตัวและเวชภัณฑ์",
+      "yahoo": "STGT.BK"
+    },
+    {
+      "symbol": "TASCO",
+      "name": "TIPCO ASPHALT PUBLIC COMPANY LIMITED",
+      "sector": "CONMAT",
+      "sector_en": "Construction Materials",
+      "sector_th": "วัสดุก่อสร้าง",
+      "yahoo": "TASCO.BK"
+    },
+    {
+      "symbol": "TCAP",
+      "name": "THANACHART CAPITAL PUBLIC COMPANY LIMITED",
+      "sector": "BANK",
+      "sector_en": "Banking",
+      "sector_th": "ธนาคาร",
+      "yahoo": "TCAP.BK"
+    },
+    {
+      "symbol": "TFG",
+      "name": "THAIFOODS GROUP PUBLIC COMPANY LIMITED",
+      "sector": "FOOD",
+      "sector_en": "Food & Beverage",
+      "sector_th": "อาหารและเครื่องดื่ม",
+      "yahoo": "TFG.BK"
+    },
+    {
+      "symbol": "THAI",
+      "name": "THAI AIRWAYS INTERNATIONAL PUBLIC COMPANY LIMITED",
+      "sector": "TRANS",
+      "sector_en": "Transportation & Logistics",
+      "sector_th": "ขนส่งและโลจิสติกส์",
+      "yahoo": "THAI.BK"
+    },
+    {
+      "symbol": "THCOM",
+      "name": "THAICOM PUBLIC COMPANY LIMITED",
+      "sector": "ICT",
+      "sector_en": "Information & Communication Technology",
+      "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
+      "yahoo": "THCOM.BK"
+    },
+    {
+      "symbol": "TIDLOR",
+      "name": "TIDLOR HOLDINGS PUBLIC COMPANY LIMITED",
+      "sector": "FIN",
+      "sector_en": "Finance & Securities",
+      "sector_th": "การเงินและหลักทรัพย์",
+      "yahoo": "TIDLOR.BK"
+    },
+    {
+      "symbol": "TISCO",
+      "name": "TISCO FINANCIAL GROUP PUBLIC COMPANY LIMITED",
+      "sector": "BANK",
+      "sector_en": "Banking",
+      "sector_th": "ธนาคาร",
+      "yahoo": "TISCO.BK"
+    },
+    {
+      "symbol": "TLI",
+      "name": "THAI LIFE INSURANCE PUBLIC COMPANY LIMITED",
+      "sector": "INSUR",
+      "sector_en": "Insurance",
+      "sector_th": "ประกันภัยและประกันชีวิต",
+      "yahoo": "TLI.BK"
+    },
+    {
+      "symbol": "TOA",
+      "name": "TOA PAINT (THAILAND) PUBLIC COMPANY LIMITED",
+      "sector": "CONMAT",
+      "sector_en": "Construction Materials",
+      "sector_th": "วัสดุก่อสร้าง",
+      "yahoo": "TOA.BK"
+    },
+    {
+      "symbol": "TOP",
+      "name": "THAI OIL PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "TOP.BK"
+    },
+    {
+      "symbol": "TRUE",
+      "name": "TRUE CORPORATION PUBLIC COMPANY LIMITED",
+      "sector": "ICT",
+      "sector_en": "Information & Communication Technology",
+      "sector_th": "เทคโนโลยีสารสนเทศและการสื่อสาร",
+      "yahoo": "TRUE.BK"
+    },
+    {
+      "symbol": "TTB",
+      "name": "TMBTHANACHART BANK PUBLIC COMPANY LIMITED",
+      "sector": "BANK",
+      "sector_en": "Banking",
+      "sector_th": "ธนาคาร",
+      "yahoo": "TTB.BK"
+    },
+    {
+      "symbol": "TU",
+      "name": "THAI UNION GROUP PUBLIC COMPANY LIMITED",
+      "sector": "FOOD",
+      "sector_en": "Food & Beverage",
+      "sector_th": "อาหารและเครื่องดื่ม",
+      "yahoo": "TU.BK"
+    },
+    {
+      "symbol": "VGI",
+      "name": "VGI PUBLIC COMPANY LIMITED",
+      "sector": "MEDIA",
+      "sector_en": "Media & Publishing",
+      "sector_th": "สื่อและสิ่งพิมพ์",
+      "yahoo": "VGI.BK"
+    },
+    {
+      "symbol": "WHA",
+      "name": "WHA CORPORATION PUBLIC COMPANY LIMITED",
+      "sector": "PROP",
+      "sector_en": "Property Development",
+      "sector_th": "พัฒนาอสังหาริมทรัพย์",
+      "yahoo": "WHA.BK"
+    },
+    {
+      "symbol": "WHAUP",
+      "name": "WHA UTILITIES AND POWER PUBLIC COMPANY LIMITED",
+      "sector": "ENERG",
+      "sector_en": "Energy & Utilities",
+      "sector_th": "พลังงานและสาธารณูปโภค",
+      "yahoo": "WHAUP.BK"
+    }
+  ]
+}
